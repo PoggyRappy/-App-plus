@@ -1,0 +1,5 @@
+{
+  "name": "Smart Ledger AI",
+  "description": "An AI-powered personal finance tracker featuring natural language expense entry, detailed visual analysis, and budget management.",
+  "requestFramePermissions": []
+}

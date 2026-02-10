@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Smart Ledger AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      // Check local storage for theme preference
+      if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark')
+      } else {
+        document.documentElement.classList.remove('dark')
+      }
+
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "var(--color-primary)",
+              "primary-light": "var(--color-primary-light)",
+              secondary: "#9E77ED",
+              background: "var(--color-background)",
+              surface: "var(--color-surface)",
+              "surface-highlight": "var(--color-surface-highlight)",
+              input: "var(--color-input)",
+              border: "var(--color-border)",
+              keypad: "var(--color-keypad)",
+              "keypad-key": "var(--color-keypad-key)",
+              "text-main": "var(--color-text-main)",
+              "text-muted": "var(--color-text-muted)",
+              "accent-orange": "#FB6514",
+              "accent-blue": "#2E90FA",
+              "accent-purple": "#9E77ED",
+              "accent-green": "#12B76A"
+            },
+            fontFamily: {
+              display: "Inter, sans-serif",
+              body: "'Noto Sans TC', 'Inter', sans-serif",
+              mono: "'Roboto Mono', monospace"
+            },
+            spacing: {
+              "safe-bottom": "env(safe-area-inset-bottom)"
+            },
+            boxShadow: {
+              glow: "0 0 20px rgba(127, 86, 217, 0.3)"
+            }
+          }
+        }
+      };
+    </script>
+    <style>
+      :root {
+        --color-primary: #5223f9;
+        --color-primary-light: #8A75FF;
+        --color-background: #F9FAFB;
+        --color-surface: #FFFFFF;
+        --color-surface-highlight: #F3F4F6;
+        --color-input: #F3F4F6;
+        --color-border: #E5E7EB;
+        --color-keypad: #F9FAFB;
+        --color-keypad-key: #FFFFFF;
+        --color-text-main: #111827;
+        --color-text-muted: #6B7280;
+      }
+
+      .dark {
+        --color-primary: #5223f9;
+        --color-primary-light: #8A75FF;
+        --color-background: #140f23;
+        --color-surface: #161922;
+        --color-surface-highlight: #2D2450;
+        --color-input: #232326;
+        --color-border: rgba(255, 255, 255, 0.1);
+        --color-keypad: #161618;
+        --color-keypad-key: #232326;
+        --color-text-main: #F9FAFB;
+        --color-text-muted: #98A2B3;
+      }
+
+      body {
+        background-color: var(--color-background);
+        color: var(--color-text-main);
+        min-height: 100dvh;
+        overscroll-behavior-y: none;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .material-symbols-outlined.filled {
+        font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      /* Hide scrollbar for Chrome, Safari and Opera */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      /* Hide scrollbar for IE, Edge and Firefox */
+      .no-scrollbar {
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.40.0",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.13.0",
+    "recharts": "https://esm.sh/recharts@^3.7.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
